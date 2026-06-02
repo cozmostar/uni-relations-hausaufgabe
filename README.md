@@ -1,26 +1,26 @@
-# Universitätssystem – Django Relations
+# University System – Django Relations
 
-Hausaufgabe zur Modellierung eines Universitätssystems mit Django.
+Homework project for modeling a university system with Django.
 
-## Inhalt
+## Contents
 
-- `models.py` – Django-Modelle mit den passenden Relationen
-- `uni_relations_er_diagram.excalidraw` – ER-Diagramm als Excalidraw-Datei
-- `uni_relations_er_diagram.png` – ER-Diagramm als Bildvorschau
+- `models.py` – Django models with the required relationships
+- `uni_relations_er_diagram.excalidraw` – ER diagram as an Excalidraw file
+- `uni_relations_er_diagram.png` – ER diagram image preview
 
-## Abgebildete Beziehungen
+## Modeled relationships
 
-- Student ↔ Studentenausweis: 1:1 (`OneToOneField`)
-- Professor → Kurse: 1:n (`ForeignKey`)
-- Kurs ↔ Studenten: m:n (`ManyToManyField`)
-- Kurs ↔ Kursbeschreibung: 1:1 (`OneToOneField`)
-- Semester → Kurse: 1:n (`ForeignKey`)
+- Student ↔ StudentCard: 1:1 (`OneToOneField`)
+- Professor → Courses: 1:n (`ForeignKey`, `SET_NULL` if the professor is deleted)
+- Course ↔ Students: m:n (`ManyToManyField`)
+- Course ↔ CourseDescription: 1:1 (`OneToOneField`)
+- Semester → Courses: 1:n (`ForeignKey`, `CASCADE` if the semester is deleted)
 
-## Modelle
+## Models
 
 - `Student`
-- `Studentenausweis`
+- `StudentCard`
 - `Professor`
 - `Semester`
-- `Kurs`
-- `Kursbeschreibung`
+- `Course`
+- `CourseDescription`
