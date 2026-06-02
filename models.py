@@ -43,8 +43,10 @@ class Kurs(models.Model):
     titel = models.CharField(max_length=200)
     professor = models.ForeignKey(
         Professor,
-        on_delete=models.PROTECT,
+        on_delete=models.SET_NULL,
         related_name="kurse",
+        null=True,
+        blank=True,
     )
     studenten = models.ManyToManyField(
         Student,
@@ -53,7 +55,7 @@ class Kurs(models.Model):
     )
     semester = models.ForeignKey(
         Semester,
-        on_delete=models.PROTECT,
+        on_delete=models.CASCADE,
         related_name="kurse",
     )
 
